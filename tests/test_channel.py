@@ -85,6 +85,8 @@ def test_bus_kwargs_per_backend():
     assert isinstance(k["timing"], can.BitTimingFd) and k["timing"].data_bitrate == 5_000_000
     k = bus_kwargs(ChannelConfig("slcan", "COM7", 500_000, fd=True, data_bitrate=5_000_000))
     assert isinstance(k["timing"], can.BitTimingFd) and "bitrate" not in k
+    k = bus_kwargs(ChannelConfig("cansub", "aabbccdd-usb.local@1", 500_000, fd=True, data_bitrate=2_000_000, listen_only=True))
+    assert k["channel"] == "aabbccdd-usb.local@1" and k["fd"] is True and k["data_bitrate"] == 2_000_000 and k["listen_only"]
     try:
         bus_kwargs(ChannelConfig("gs_usb", 0, 500_000, fd=True))
         raise AssertionError("gs_usb FD should be refused")

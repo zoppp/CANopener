@@ -44,6 +44,8 @@ BACKENDS: dict[str, Backend] = {b.name: b for b in (
     Backend("gs_usb", "CANable / candleLight (USB)", 0, False, False, "candleLight firmware (WinUSB)"),
     Backend("vector", "Vector", 0, True, True, "Vector XL driver library"),
     Backend("ixxat", "IXXAT", 0, False, True, "IXXAT VCI driver"),
+    Backend("cansub", "CSS Electronics CANsub", "aabbccdd-usb.local@1", True, True,
+            "python-can-cansub (pip install python-can-cansub); USB or Ethernet"),
     Backend("gvret", "GVRET (ESP32RET, Macchina M2) - untested", "COM3", True, False,
             "COM port or socket://<ip>:23 for WiFi; USB-UART boards at 1 Mbaud"),
     Backend("obdlink", "OBDLink MX/LX/SX/EX (OBD-II) - untested", "COM3", True, False,
@@ -213,10 +215,12 @@ def bus_kwargs(cfg: ChannelConfig) -> dict:
         # no app_name: the channel is the driver's global channel index (as detect_devices() reports it),
         # so nothing has to be set up in Vector Hardware Config first
         kw.setdefault("app_name", None)
-    elif i == "ixxat":
+    elif i in ("ixxat", "cansub"):
         if cfg.fd:
             kw["fd"] = True
             kw["data_bitrate"] = cfg.data_bitrate
+        if i == "cansub" and cfg.listen_only:
+            kw["listen_only"] = True
     elif i == "socketcan":
         if cfg.fd:
             kw["fd"] = True
@@ -322,7 +326,7 @@ def _driver_devices(names: tuple[str, ...]) -> list[Device]:
 
 def detect_devices(include_virtual: bool = True) -> list[Device]:
     """Adapters that are plugged in right now. Never raises: a missing driver just finds nothing."""
-    devices = _serial_devices() + _gs_usb_devices() + _driver_devices(("pcan", "kvaser", "vector", "ixxat"))
+    devices = _serial_devices() + _gs_usb_devices() + _driver_devices(("pcan", "kvaser", "vector", "ixxat", "cansub"))
     if include_virtual:
         devices.append(Device("virtual", "canopener", "Virtual bus (no hardware)", "for trying things out"))
     return devices
