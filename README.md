@@ -34,8 +34,8 @@ the virtual bus and simulator; for real hardware, see the status above.
 - **Dashboards**: time and XY plots, gauges, numbers and lamps from any decoded signal, or from quick signals
   defined on raw frames without a DBC.
 - **Adapters**: backends for PEAK PCAN, Kvaser, CANable (slcan and candleLight/gs_usb, libusb bundled), Vector,
-  IXXAT, SocketCAN and virtual, with CAN FD settings where the backend has them; several channels at once. Only
-  Kvaser tested on hardware so far (receiving, and sending by replay, at 250 kbit/s). GVRET boards (ESP32RET,
+  IXXAT, CSS Electronics CANsub, SocketCAN and virtual, with CAN FD settings where the backend has them; several channels at once. Only
+  Kvaser and CANsub tested on hardware so far (receiving, and sending by replay, at 250 kbit/s). GVRET boards (ESP32RET,
   Macchina M2; USB or WiFi) and OBDLink OBD-II dongles (MX, MX+, LX, SX, EX; Bluetooth, USB or WiFi) are new and
   untested on hardware. WiFi slcan and ELM327 clones are planned: [help wanted](docs/user-guide.md#more-adapters-help-wanted).
 - **Plugins**: tabs, REST routes, MCP tools and live frame consumers ([docs/PLUGINS.md](docs/PLUGINS.md)).

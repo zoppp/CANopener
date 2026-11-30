@@ -252,6 +252,13 @@ use one of them, a report of what works and what does not helps (an issue on the
 <td>Needs the IXXAT VCI driver. CAN FD; no listen-only.</td>
 </tr>
 <tr>
+<td>CSS Electronics CANsub</td>
+<td>CSS Electronics CANsub</td>
+<td><code>aabbccdd-usb.local@1</code> (device ID, <code>-usb</code> or <code>-eth</code>, CAN channel)</td>
+<td>Yes, receiving and sending</td>
+<td>Needs <code>pip install python-can-cansub</code>. USB or Ethernet. Listen-only and CAN FD.</td>
+</tr>
+<tr>
 <td>ESP32RET, Macchina M2 and other GVRET boards</td>
 <td>GVRET (ESP32RET, Macchina M2)</td>
 <td>the COM port, for example <code>COM6</code>, or <code>socket://192.168.4.1:23</code> over WiFi</td>
